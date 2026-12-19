@@ -1,0 +1,31 @@
+# Data for Machine Learning in the Built Environment
+
+Teaching datasets for the workshops on data and machine learning in the built environment, Department of Architecture and Built Environment, University of Nottingham. The notebooks read these files directly from this repository, for example:
+
+```python
+DATA_URL = 'https://raw.githubusercontent.com/UoN-ABE/ml-built-environment-data/main'
+df = pd.read_csv(f'{DATA_URL}/cleaned_Robin_education_Kiera.csv')
+```
+
+## Files
+
+| File | What it holds | Source |
+|---|---|---|
+| `bdgp2_buildings_electricity.csv` | Hourly electricity (kWh), 2016 to 2017, for the 189 buildings on the Robin and Fox sites | BDG2 |
+| `bdgp2_weather.csv` | Hourly weather for all BDG2 sites, 2016 to 2017 | BDG2 |
+| `bdgp2_metadata.csv` | One row per BDG2 building: site, use, floor area, year built and more | BDG2 |
+| `merged_Robin_education_Kiera.csv` | Robin_education_Kiera electricity joined to the Robin site weather | Derived from BDG2 |
+| `cleaned_Robin_education_Kiera.csv` | The same building after the cleaning steps taught in the workshops | Derived from BDG2 |
+| `bdgp2_meters_Hog_education_Sonia.csv` | Hog_education_Sonia (college laboratory): electricity, chilled water and steam, hourly, as published | BDG2 |
+| `cleaned_Hog_education_Sonia.csv` | The same three meters with the Hog site air temperature; gaps of up to 6 hours filled by linear interpolation; real zero readings kept | Derived from BDG2 |
+| `workshop3_checkpoint_sensor.csv` | A synthetic week of hourly temperature, humidity and CO2 readings with deliberately injected quality problems, for practising a data audit | Synthetic (fixed random seed) |
+
+## Source and licence
+
+The building and weather data come from the Building Data Genome Project 2 (BDG2), released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Files marked "Derived from BDG2" are subsets or processed versions of that data and are shared under the same licence. If you use them, cite:
+
+> Miller, C., Kathirgamanathan, A., Picchetti, B. et al. (2020). The Building Data Genome Project 2, energy meter data from the ASHRAE Great Energy Predictor III competition. *Scientific Data* 7, 368. https://doi.org/10.1038/s41597-020-00712-x
+
+Original data: https://github.com/buds-lab/building-data-genome-project-2
+
+The synthetic checkpoint file was made for teaching and may be reused freely under CC BY 4.0.
